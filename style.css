@@ -384,39 +384,55 @@ footer strong {
     animation: girar 0.8s linear infinite;
 }
 
-/* FOTO DA EQUIPE */
-
-.foto-equipe {
+/* FOTO DO GRUPO */
+.foto-container {
     width: 100%;
-    margin: 25px auto;
+    margin-top: 25px;
     text-align: center;
 }
 
+/* IMAGEM */
 .imagem-card {
     display: block;
     width: 100%;
-    max-width: 850px;
+    max-width: 750px;
     height: auto;
-    aspect-ratio: auto;
-    object-fit: contain;
     margin: 0 auto;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* EFEITO AO PASSAR O MOUSE */
+.imagem-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+}
+
+/* LEGENDA DA FOTO */
+.legenda-foto {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #777;
+    font-style: italic;
+}
 
 /* ADAPTAÇÃO PARA CELULAR */
-@media (max-width: 768px) {
-    .imagem-card {
-        width: 100%;
-        height: auto;
-        border-radius: 10px;
+@media (max-width: 600px) {
+    .foto-container {
+        margin-top: 20px;
     }
 
-    .foto-equipe {
-        width: 100%;
+    .imagem-card {
+        border-radius: 12px;
+    }
+
+    .legenda-foto {
+        font-size: 12px;
     }
 }
+
 
 
 @keyframes girar {
