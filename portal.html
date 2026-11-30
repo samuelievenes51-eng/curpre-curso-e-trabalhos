@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de Empregos e Cursos Gratuitos - Projeto Curpre">
+  <title>Curpre</title>
+  <link rel="shortcut icon" href="favicon-32x32.png" type="image/x-icon">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO HERO -->
+  <header id="inicio">
+    <a href="#inicio" class="back-btn">
+      <i class="fa-solid fa-arrow-up"></i> Voltar ao topo
+    </a>
+
+    <div class="header-content">
+      <span class="badge-hero">Plataforma Curpre</span>
+      <h1>Curpre</h1>
+      <p class="subtitle">Preparando você para o futuro!</p>
+      <p class="description">O nosso portal foi desenvolvido com o propósito de conectar pessoas de todas as idades e perfis a oportunidades de trabalho e qualificação gratuita.</p>
+      
+      <div class="header-info-box">
+        <h3>Quer nos ajudar respondendo a nossa pesquisa?</h3>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewHcO2fLTcTuzfb8CTX-yGWwjgauZdS7ZaJf5yRNAhw7B1HQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-pesquisa">
+          Responder Pesquisa <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE BUSCA E FILTROS -->
+  <div class="search-section">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Digite o nome do site, curso ou perfil (ex: jovem aprendiz, 50+, pcd)...">
+    </div>
+
+    <div class="categories-bar">
+      <button class="category-pill active" onclick="setCategory('all', this)">Todos</button>
+      <button class="category-pill" onclick="setCategory('vagas', this)">💼 Vagas Gerais</button>
+      <button class="category-pill" onclick="setCategory('aprendiz', this)">🌱 Jovem Aprendiz</button>
+      <button class="category-pill" onclick="setCategory('pcd', this)">♿ PCD</button>
+      <button class="category-pill" onclick="setCategory('idosos', this)">👴 50+ / Terceira Idade</button>
+      <button class="category-pill" onclick="setCategory('cursos', this)">📚 Cursos Gratuitos</button>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+
+    <!-- SEÇÃO: JOVEM APRENDIZ -->
+    <div class="category-section" data-section="aprendiz">
+      <h2 class="section-title">
+        <i class="fa-solid fa-seedling"></i> Jovem Aprendiz e Primeiro Emprego
+      </h2>
+      <div class="cards-grid">
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-user-graduate"></i></div>
+              <span class="tag-badge">Estágio & Aprendiz</span>
+            </div>
+            <h3 class="card-title">CIEE</h3>
+            <p class="card-desc">Portal de vagas de estágio, jovem aprendiz e inserção de estudantes no mercado.</p>
+          </div>
+          <a href="https://portal.ciee.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar CIEE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <span class="tag-badge">Primeiro Emprego</span>
+            </div>
+            <h3 class="card-title">NUBE</h3>
+            <p class="card-desc">Núcleo Brasileiro de Estágios com oportunidades de primeiro emprego e aprendizagem.</p>
+          </div>
+          <a href="https://www.nube.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar NUBE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <span class="tag-badge">Capacitação Social</span>
+            </div>
+            <h3 class="card-title">ESPRO</h3>
+            <p class="card-desc">Associação dedicada à capacitação e inclusão de jovens no mercado de trabalho.</p>
+          </div>
+          <a href="https://www.espro.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar ESPRO <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+              <span class="tag-badge">Aprendizagem</span>
+            </div>
+            <h3 class="card-title">ISBET</h3>
+            <p class="card-desc">Instituto de Formação Humana voltado para programas de Aprendiz e Estágio.</p>
+          </div>
+          <a href="https://www.isbet.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar ISBET <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+              <span class="tag-badge">Rede Nacional</span>
+            </div>
+            <h3 class="card-title">Renapsi</h3>
+            <p class="card-desc">Rede Nacional de Aprendizagem com foco em inclusão social e primeiro emprego.</p>
+          </div>
+          <a href="https://renapsi.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Renapsi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <span class="tag-badge">Estágios e Vagas</span>
+            </div>
+            <h3 class="card-title">ABRE</h3>
+            <p class="card-desc">Agência Brasileira de Emprego e Estágio com vagas ativas para jovens.</p>
+          </div>
+          <a href="https://www.abre.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar ABRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+              <span class="tag-badge">Seleção Acadêmica</span>
+            </div>
+            <h3 class="card-title">Cia de Estágios</h3>
+            <p class="card-desc">Plataforma focada em programas de estágio, trainee e jovem aprendiz em grandes empresas.</p>
+          </div>
+          <a href="https://www.ciadeestagios.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Cia de Estágios <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+              <span class="tag-badge">Emprego Interativo</span>
+            </div>
+            <h3 class="card-title">Taqe</h3>
+            <p class="card-desc">Plataforma interativa para testes de perfil e vagas de primeiro emprego e aprendiz.</p>
+          </div>
+          <a href="https://www.taqe.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Taqe <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-people-roof"></i></div>
+              <span class="tag-badge">Assistência & Aprendiz</span>
+            </div>
+            <h3 class="card-title">CAMP Pinheiros</h3>
+            <p class="card-desc">Centro de Aprendizagem e Formação para Jovens voltado para a inserção profissional.</p>
+          </div>
+          <a href="https://camppinheiros.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar CAMP <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="aprendiz">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-book-reader"></i></div>
+              <span class="tag-badge">Formação Humana</span>
+            </div>
+            <h3 class="card-title">Instituto Formar</h3>
+            <p class="card-desc">Instituição sem fins lucrativos focada em acolhimento e programas de aprendizagem.</p>
+          </div>
+          <a href="https://institutoformar.org/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Inst. Formar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: PCD -->
+    <div class="category-section" data-section="pcd">
+      <h2 class="section-title">
+        <i class="fa-solid fa-wheelchair"></i> Inclusão e Vagas para PCD
+      </h2>
+      <div class="cards-grid">
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-wheelchair"></i></div>
+              <span class="tag-badge">Exclusivo PcD</span>
+            </div>
+            <h3 class="card-title">Deficiente Online</h3>
+            <p class="card-desc">Portal especializado no recrutamento e seleção exclusivo de Pessoas com Deficiência.</p>
+          </div>
+          <a href="https://www.deficienteonline.com.br" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Deficiente Online <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-person-walking-with-cane"></i></div>
+              <span class="tag-badge">Inclusão Diversidade</span>
+            </div>
+            <h3 class="card-title">iigual</h3>
+            <p class="card-desc">Consultoria em diversidade voltada para a contratação e acompanhamento de PCDs.</p>
+          </div>
+          <a href="https://iigual.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar iigual <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+              <span class="tag-badge">Inclusão Profissional</span>
+            </div>
+            <h3 class="card-title">Talento Incluir</h3>
+            <p class="card-desc">Ecossistema de diversidade focado na inclusão de PCDs no mercado laboral.</p>
+          </div>
+          <a href="https://talentoincluir.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Talento Incluir <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-users-rectangle"></i></div>
+              <span class="tag-badge">Rede de Oportunidades</span>
+            </div>
+            <h3 class="card-title">Inclui PCD</h3>
+            <p class="card-desc">Plataforma e feiras virtuais exclusivas para empregabilidade de Pessoas com Deficiência.</p>
+          </div>
+          <a href="https://www.incluipcd.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Inclui PCD <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+              <span class="tag-badge">Capacitação PcD</span>
+            </div>
+            <h3 class="card-title">Cursos PcD (Gov SP)</h3>
+            <p class="card-desc">Cursos e capacitações gratuitas focadas em acessibilidade e inclusão em SP.</p>
+          </div>
+          <a href="https://www.pessoacomdeficiencia.sp.gov.br/sec_deficiencia/programaseacoes/educacao/cursos" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Cursos PcD <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+              <span class="tag-badge">Filtro Exclusivo</span>
+            </div>
+            <h3 class="card-title">Catho PCD</h3>
+            <p class="card-desc">Seção especializada da Catho dedicada à divulgação de vagas exclusivas para PCDs.</p>
+          </div>
+          <a href="https://www.catho.com.br/vagas-pcd/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Catho PCD <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-building-circle-check"></i></div>
+              <span class="tag-badge">Gratuito Candidato</span>
+            </div>
+            <h3 class="card-title">Vagas.com PCD</h3>
+            <p class="card-desc">Canal do portal Vagas focado na contratação inclusiva e acessível de profissionais.</p>
+          </div>
+          <a href="https://www.vagas.com.br/vagas-pcd" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Vagas PCD <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-universal-access"></i></div>
+              <span class="tag-badge">Acessibilidade</span>
+            </div>
+            <h3 class="card-title">Rede Acessível</h3>
+            <p class="card-desc">Iniciativa voltada para a aproximação de candidatos PCDs a empresas contratantes.</p>
+          </div>
+          <a href="https://www.redeacessivel.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Rede Acessível <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+              <span class="tag-badge">Assistencial</span>
+            </div>
+            <h3 class="card-title">APABB</h3>
+            <p class="card-desc">Associação com programas voltados para a inclusão social e profissional das pessoas com deficiência.</p>
+          </div>
+          <a href="https://www.apabb.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar APABB <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="pcd">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-address-card"></i></div>
+              <span class="tag-badge">Portal de Vagas</span>
+            </div>
+            <h3 class="card-title">Emprega PCD</h3>
+            <p class="card-desc">Site de currículos e busca de empregos voltado para profissionais PCDs.</p>
+          </div>
+          <a href="https://www.empregapcd.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Emprega PCD <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: 50+ / IDOSOS -->
+    <div class="category-section" data-section="idosos">
+      <h2 class="section-title">
+        <i class="fa-solid fa-person-cane"></i> Oportunidades 50+ e Terceira Idade
+      </h2>
+      <div class="cards-grid">
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+              <span class="tag-badge">Trabalho 50+</span>
+            </div>
+            <h3 class="card-title">Maturi</h3>
+            <p class="card-desc">A maior plataforma do Brasil para recolocação profissional e capacitação de pessoas 50+.</p>
+          </div>
+          <a href="https://www.maturi.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Maturi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <span class="tag-badge">Inclusão Etária</span>
+            </div>
+            <h3 class="card-title">Labora Tech</h3>
+            <p class="card-desc">Plataforma de inovação que conecta profissionais 50+ a empregos flexíveis.</p>
+          </div>
+          <a href="https://labora.tech/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Labora <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-ribbon"></i></div>
+              <span class="tag-badge">Economia Prateada</span>
+            </div>
+            <h3 class="card-title">Silver Hub</h3>
+            <p class="card-desc">Hub focado em soluções para o mercado maduro, empreendedorismo e recolocação.</p>
+          </div>
+          <a href="https://www.silverhub.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Silver Hub <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <span class="tag-badge">Inclusão Digital</span>
+            </div>
+            <h3 class="card-title">Senior Geek</h3>
+            <p class="card-desc">Plataforma voltada para letramento digital, tecnologia e trabalho para a população 50+.</p>
+          </div>
+          <a href="https://seniorgeek.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Senior Geek <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-user-clock"></i></div>
+              <span class="tag-badge">Filtro Especial</span>
+            </div>
+            <h3 class="card-title">Catho 50+</h3>
+            <p class="card-desc">Canal de buscas voltado para oportunidades e perfis seniores no mercado de trabalho.</p>
+          </div>
+          <a href="https://www.catho.com.br/vagas/50-mais/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Catho 50+ <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-house-user"></i></div>
+              <span class="tag-badge">Conteúdo & Trabalho</span>
+            </div>
+            <h3 class="card-title">Portal Terceira Idade</h3>
+            <p class="card-desc">Espaço de notícias, cursos, bem-estar e oportunidades de ocupação para idosos.</p>
+          </div>
+          <a href="https://portalterceiraidade.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Terceira Idade <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-person-circle-check"></i></div>
+              <span class="tag-badge">Atividade Senior</span>
+            </div>
+            <h3 class="card-title">Ativos 50+</h3>
+            <p class="card-desc">Rede voltada para a promoção da longevidade ativa, mentoria e oportunidades de trabalho.</p>
+          </div>
+          <a href="https://ativos50mais.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Ativos 50+ <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+              <span class="tag-badge">Busca Senior</span>
+            </div>
+            <h3 class="card-title">Indeed 50+</h3>
+            <p class="card-desc">Filtro do Indeed para encontrar vagas ativas voltadas a profissionais de mais idade.</p>
+          </div>
+          <a href="https://br.indeed.com/q-50-Mais-vagas.html" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Indeed 50+ <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-people-arrows"></i></div>
+              <span class="tag-badge">Projetos Sociais</span>
+            </div>
+            <h3 class="card-title">Sou 50+</h3>
+            <p class="card-desc">Plataforma focada no empreendedorismo, reinvenção profissional e cursos para maduros.</p>
+          </div>
+          <a href="https://sou50mais.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Sou 50+ <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="idosos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+              <span class="tag-badge">Processos Seletivos</span>
+            </div>
+            <h3 class="card-title">Gupy Diversidade</h3>
+            <p class="card-desc">Filtros de recrutamento focado em diversidade etária e programas para profissionais 50+.</p>
+          </div>
+          <a href="https://portal.gupy.io" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Gupy <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: VAGAS GERAIS -->
+    <div class="category-section" data-section="vagas">
+      <h2 class="section-title">
+        <i class="fa-solid fa-briefcase"></i> Portais de Empregos Gerais
+      </h2>
+      <div class="cards-grid">
+        <div class="card" data-category="vagas">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-brands fa-linkedin"></i></div>
+              <span class="tag-badge">Rede Profissional</span>
+            </div>
+            <h3 class="card-title">LinkedIn</h3>
+            <p class="card-desc">A maior rede profissional do mundo para conexões, vagas e recrutamento.</p>
+          </div>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar LinkedIn <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="vagas">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+              <span class="tag-badge">Processos Seletivos</span>
+            </div>
+            <h3 class="card-title">Gupy</h3>
+            <p class="card-desc">Plataforma de recrutamento utilizada por grandes empresas em todo o Brasil.</p>
+          </div>
+          <a href="https://portal.gupy.io/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Gupy <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="vagas">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+              <span class="tag-badge">Buscador Global</span>
+            </div>
+            <h3 class="card-title">Indeed</h3>
+            <p class="card-desc">Mecanismo de busca que reúne milhares de vagas de diversos sites e empresas.</p>
+          </div>
+          <a href="https://br.indeed.com/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Indeed <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="vagas">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-suitcase"></i></div>
+              <span class="tag-badge">Vagas Gratuitas</span>
+            </div>
+            <h3 class="card-title">InfoJobs</h3>
+            <p class="card-desc">Portal brasileiro de oportunidades de emprego com cadastro gratuito de currículo.</p>
+          </div>
+          <a href="https://www.infojobs.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar InfoJobs <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: CURSOS GRATUITOS -->
+    <div class="category-section" data-section="cursos">
+      <h2 class="section-title">
+        <i class="fa-solid fa-graduation-cap"></i> Plataformas de Cursos Gratuitos
+      </h2>
+      <div class="cards-grid">
+        <div class="card" data-category="cursos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-laptop"></i></div>
+              <span class="tag-badge">Certificado Grátis</span>
+            </div>
+            <h3 class="card-title">Fundação Bradesco</h3>
+            <p class="card-desc">Escola Virtual com dezenas de cursos gratuitos em tecnologia, administração e finanças.</p>
+          </div>
+          <a href="https://www.ev.org.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar Escola Virtual <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="cursos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-industry"></i></div>
+              <span class="tag-badge">Qualificação Técnica</span>
+            </div>
+            <h3 class="card-title">SENAI (Mundo SENAI)</h3>
+            <p class="card-desc">Cursos gratuitos de iniciação profissional voltados para indústria e tecnologia.</p>
+          </div>
+          <a href="https://www.mundosenai.com.br/" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar SENAI <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="cursos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <span class="tag-badge">Empreendedorismo</span>
+            </div>
+            <h3 class="card-title">SEBRAE</h3>
+            <p class="card-desc">Cursos online gratuitos sobre gestão, vendas, marketing digital e abertura de negócios.</p>
+          </div>
+          <a href="https://sebrae.com.br/sites/PortalSebrae/cursosonline" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar SEBRAE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card" data-category="cursos">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+              <span class="tag-badge">Ensino Superior</span>
+            </div>
+            <h3 class="card-title">FGV Online</h3>
+            <p class="card-desc">Cursos gratuitos da Fundação Getulio Vargas com declaração de conclusão.</p>
+          </div>
+          <a href="https://educacao-executiva.fgv.br/cursos/gratuitos" target="_blank" rel="noopener noreferrer" class="card-btn">Acessar FGV <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENSAGEM DE NENHUM RESULTADO -->
+    <div id="noResults">
+      <i class="fa-regular fa-face-frown"></i>
+      <h3>Nenhum resultado encontrado</h3>
+      <p>Tente buscar por outro termo ou selecione "Todos" nos filtros acima.</p>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>Projeto TCA &bull; <strong>EMEF Martin Luther King Jr.</strong> &bull; Plataforma Curpre</p>
+  </footer>
+
+  <!-- SCRIPT DE BUSCA E FILTRO -->
+  <script>
+    let currentCategory = 'all';
+
+    function setCategory(category, btnElement) {
+      currentCategory = category;
+      document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      filterCards();
+    }
+
+    function filterCards() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      const sections = document.querySelectorAll('.category-section');
+      let totalVisible = 0;
+
+      sections.forEach(section => {
+        const cards = section.querySelectorAll('.card');
+        let sectionVisibleCount = 0;
+
+        cards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          const cardText = card.innerText.toLowerCase();
+          const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+          const matchesSearch = cardText.includes(searchText);
+
+          if (matchesCategory && matchesSearch) {
+            card.style.display = 'flex';
+            sectionVisibleCount++;
+            totalVisible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        section.style.display = sectionVisibleCount > 0 ? 'block' : 'none';
+      });
+
+      document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
