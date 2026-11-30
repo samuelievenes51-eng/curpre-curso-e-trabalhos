@@ -345,18 +345,18 @@ footer strong {
 /* FOTO DA EQUIPE */
 .foto-equipe {
     width: 100%;
-    margin: 25px auto 10px;
+    margin: 30px auto 10px;
     text-align: center;
 }
 
 .imagem-card {
     display: block;
     width: 100%;
-    max-width: 750px;
+    max-width: 100%;
     height: auto;
-    margin: 0 auto;
+    object-fit: contain;
     border-radius: 15px;
-    object-fit: cover;
+    margin: 0 auto;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
 }
 
@@ -366,6 +366,20 @@ footer strong {
     color: #777;
     text-align: center;
 }
+
+/* ADAPTAÇÃO PARA CELULAR */
+@media (max-width: 768px) {
+    .imagem-card {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    .foto-equipe {
+        width: 100%;
+    }
+}
+
 
 
 @keyframes aparecer {
