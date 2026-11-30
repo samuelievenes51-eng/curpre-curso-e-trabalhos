@@ -223,22 +223,6 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 22px;
 }
-
-/* CARTÃO ETEC */
-.card[data-category="cursos"] {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card[data-category="cursos"]:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 30px rgba(189, 131, 255, 0.18);
-}
-
-/* ÍCONE ETEC */
-.card-icon {
-    background: linear-gradient(135deg, #8b5cf6, #4f46e5);
-    color: #fff;
-}
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
