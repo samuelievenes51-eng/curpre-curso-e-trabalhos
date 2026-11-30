@@ -342,6 +342,32 @@ footer strong {
     visibility: hidden;
 }
 
+/* FOTO DA EQUIPE */
+.foto-equipe {
+    width: 100%;
+    margin: 25px auto 10px;
+    text-align: center;
+}
+
+.imagem-card {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.foto-equipe p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #777;
+    text-align: center;
+}
+
+
 @keyframes aparecer {
     from {
         opacity: 0;
