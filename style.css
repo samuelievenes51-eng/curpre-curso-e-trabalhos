@@ -336,6 +336,70 @@ footer strong {
     background: #38bdf8;
     animation: carregar 2.2s ease forwards;
 }
+/* TELA DE INICIALIZAÇÃO */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: #070913;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loading-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+    animation: aparecer 1s ease;
+}
+
+.loading-content i {
+    font-size: 65px;
+    color: #c084fc;
+    margin-bottom: 15px;
+}
+
+.loading-content h1 {
+    color: white;
+    font-size: 42px;
+}
+
+.loading-content p {
+    color: #c084fc;
+    margin-top: 8px;
+}
+
+.loader {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #292044;
+    border-top-color: #c084fc;
+    border-radius: 50%;
+    margin: 25px auto;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 
 #loading-screen.hidden {
     opacity: 0;
