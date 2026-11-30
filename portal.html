@@ -1,4 +1,354 @@
-  <!-- CONTEÚDO PRINCIPAL -->
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <style>
+    /* TELA DE CARREGAMENTO CENTRALIZADA NA LOGO */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #080914;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999999;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .65s ease, visibility .65s ease;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .loading-content {
+      width: min(100%, 360px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      animation: aparecer .8s ease both;
+    }
+
+    .loading-logo-wrap {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(189,131,255,.17),
+        rgba(8,9,20,0) 70%
+      );
+    }
+
+    .loading-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 2px solid rgba(189,131,255,.22);
+      border-top-color: #bd83ff;
+      border-right-color: #668cff;
+      border-radius: 50%;
+      animation: girar 1.8s linear infinite;
+    }
+
+    .loading-logo {
+      display: block;
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 16px rgba(189,131,255,.35));
+      animation: pulsar 1.8s ease-in-out infinite;
+    }
+
+    .loading-logo-fallback {
+      display: none;
+      position: relative;
+      z-index: 1;
+      color: #bd83ff;
+      font-size: 54px;
+    }
+
+    .loading-content h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px;
+      line-height: 1.2;
+      letter-spacing: .5px;
+      margin: 4px 0 8px;
+      color: #fff;
+    }
+
+    .loading-content p {
+      margin: 0;
+      color: #aaaabd;
+      font-size: 14px;
+    }
+
+    .loading-bar {
+      width: 190px;
+      height: 5px;
+      margin: 25px auto 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #252536;
+    }
+
+    .loading-progress {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        #8b5cf6,
+        #bd83ff,
+        #668cff
+      );
+      animation: carregar 2.5s ease forwards;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* DESTAQUE DOS CARDS DE CURSOS */
+    .card[data-category="cursos"] {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      border: 1px solid rgba(189, 131, 255, .24);
+      background: linear-gradient(
+        145deg,
+        rgba(31, 24, 55, .96),
+        rgba(12, 15, 34, .98)
+      );
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .card[data-category="cursos"]:hover {
+      transform: translateY(-5px);
+      border-color: rgba(189, 131, 255, .75);
+      box-shadow: 0 12px 32px rgba(111, 73, 190, .2);
+    }
+
+    .card[data-category="cursos"] .card-icon {
+      color: #d8b8ff;
+      background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, .25),
+        rgba(74, 111, 255, .18)
+      );
+      border: 1px solid rgba(189, 131, 255, .22);
+    }
+
+    .card[data-category="cursos"] .tag-badge {
+      color: #d9c2ff;
+      background: rgba(139, 92, 246, .16);
+      border: 1px solid rgba(189, 131, 255, .2);
+    }
+
+    .card[data-category="cursos"] .card-btn {
+      background: linear-gradient(90deg, #8652df, #536fe5);
+      color: #fff;
+      border: 0;
+      transition: filter .2s ease, transform .2s ease;
+    }
+
+    .card[data-category="cursos"] .card-btn:hover {
+      filter: brightness(1.13);
+      transform: translateY(-2px);
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes carregar {
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes girar {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulsar {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading-content,
+      .loading-logo-wrap::before,
+      .loading-logo,
+      .loading-progress {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de Empregos e Cursos Gratuitos - Projeto Curpre">
+
+  <title>Curpre</title>
+
+  <link rel="shortcut icon" href="favicon-32x32.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="portal.css">
+</head>
+
+<body>
+
+<!-- TELA DE CARREGAMENTO -->
+<div id="loading-screen" role="status" aria-label="Carregando o site Curpre">
+  <div class="loading-content">
+
+    <div class="loading-logo-wrap">
+
+      <img
+        src="logo.png"
+        alt="Logo Curpre"
+        class="loading-logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      >
+
+      <i class="fa-solid fa-briefcase loading-logo-fallback" aria-hidden="true"></i>
+
+    </div>
+
+    <h1>Curpre</h1>
+
+    <p>Conectando você a oportunidades.</p>
+
+    <div class="loading-bar" aria-hidden="true">
+      <div class="loading-progress"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CABEÇALHO HERO -->
+<header id="inicio">
+
+  <div class="header-content">
+
+    <span class="badge-hero">Plataforma Curpre</span>
+
+    <h1>Curpre</h1>
+
+    <p class="subtitle">Preparando você para o futuro!</p>
+
+    <p class="description">
+      O nosso portal foi desenvolvido com o propósito de conectar pessoas
+      de todas as idades e perfis a oportunidades de trabalho e qualificação gratuita.
+    </p>
+
+    <div class="header-info-box">
+
+      <h3>Quer nos ajudar respondendo a nossa pesquisa?</h3>
+
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSewHcO2fLTcTuzfb8CTX-yGWwjgauZdS7ZaJf5yRNAhw7B1HQ/viewform?usp=header"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-pesquisa"
+      >
+        Responder Pesquisa
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+
+    </div>
+
+    <a href="equipe.html" class="btn-equipe">
+      <i class="fa-solid fa-users"></i>
+      Quem fez o site?
+    </a>
+
+  </div>
+</header>
+
+<!-- BARRA DE BUSCA E FILTROS -->
+<div class="search-section">
+
+  <div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      type="text"
+      id="searchInput"
+      onkeyup="filterCards()"
+      placeholder="Digite o nome do site, curso ou perfil (ex: jovem aprendiz, 50+, pcd)..."
+    >
+
+  </div>
+
+  <div class="categories-bar">
+
+    <button class="category-pill active" onclick="setCategory('all', this)">
+      Todos
+    </button>
+
+    <button class="category-pill" onclick="setCategory('vagas', this)">
+      💼 Vagas Gerais
+    </button>
+
+    <button class="category-pill" onclick="setCategory('aprendiz', this)">
+      🌱 Jovem Aprendiz
+    </button>
+
+    <button class="category-pill" onclick="setCategory('pcd', this)">
+      ♿ PCD
+    </button>
+
+    <button class="category-pill" onclick="setCategory('idosos', this)">
+      👴 50+ / Terceira Idade
+    </button>
+
+    <button class="category-pill" onclick="setCategory('cursos', this)">
+      📚 Cursos Gratuitos
+    </button>
+
+  </div>
+</div>
+
+<main
+    <!-- CONTEÚDO PRINCIPAL -->
   <main>
 
     <!-- SEÇÃO: JOVEM APRENDIZ -->
