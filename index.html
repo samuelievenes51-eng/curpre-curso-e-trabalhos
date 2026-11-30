@@ -17,7 +17,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<!-- TELA DE INICIALIZAÇÃO -->
+<div id="loading-screen">
+  <div class="loading-content">
+    <i class="fa-solid fa-briefcase loading-logo"></i>
+    <h1>Curpre</h1>
+    <p>Conectando você a oportunidades.</p>
+    <div class="loading-bar">
+      <div class="loading-progress"></div>
+    </div>
+  </div>
+</div>
   <!-- BARRA SUPERIOR -->
   <nav class="navbar">
     <div class="brand">
@@ -130,6 +140,16 @@
   <img src="foto-grupo.jpg" alt="Equipe do projeto Curpre" class="imagem-card">
 </section>
   </footer>
+
+</body>
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("loading-screen")
+            .classList.add("hidden");
+    }, 2500);
+});
+</script>
 
 </body>
 </html>
